@@ -1,35 +1,26 @@
 # Podcast Candidates for Lab 1 (rhit-wellsdm)
 
-Theme: **non-invasive neurotech and wearables.** One show is audio only, so we'd transcribe it with Whisper. The other publishes `.vtt` caption files for almost every episode.
-
-Checked on 2026-12-03 by downloading each show's RSS feed (counting `<item>` tags, adding up `<itunes:duration>`, and counting `<podcast:transcript>` tags) and downloading a sample transcript.
-
----
+I looked at two podcasts about non-invasive neurotech and wearables. NeuroNoodle gets into how people read EEGs, and the HRV podcast gets into what we can learn from wearable heart data. I checked both RSS feeds on Dec. 4, 2026, counted the episodes and transcript links, and added up the listed runtimes.
 
 ## 1. NeuroNoodle Network Podcast
 
-- **Link:** https://neuronoodle.com/ ([Apple Podcasts](https://podcasts.apple.com/us/podcast/neuronoodle-network-podcast-neurofeedback-wellness/id1579411008))
-- **RSS feed:** https://anchor.fm/s/3d1f6660/podcast/rss
-- **Hosts:** Pete Jansons, with co-hosts Jay Gunkelman (a qEEG expert who has read hundreds of thousands of brain scans) and Dr. Mari Swingle
-- **Why it's interesting to search:** It's about non-invasive brain tech: EEG, qEEG brain mapping, and neurofeedback. In many episodes Jay Gunkelman reads a real, de-identified EEG on air and explains what he sees, like "alpha stuck open" or signs of concussion. The same conditions (ADHD, anxiety, concussion, sleep, autism) come up across hundreds of episodes, which supports questions like "What EEG patterns do the guests link to ADHD?" or "What do they say about eyes-open vs. eyes-closed recordings?"
-- **Transcript source and format:** **Audio only.** The feed has no `<podcast:transcript>` tags, so we'd transcribe the MP3s from the feed with Whisper.
-- **Episode count:** **437 episodes** (October 2020 to November 2026), about **297 hours** of audio (about 41 minutes per episode).
-- **Whisper cost:** At about 17× realtime (Dr. Fisher's number), 297 hours is about **17.5 hours** of transcription. We could run it over two nights, or start with a subset of about 150 episodes.
-- **Note:** The show is run by a neurofeedback practice, so some episodes are promotional. Most are educational interviews and EEG readings.
+[Show website](https://neuronoodle.com/) · [Apple Podcasts](https://podcasts.apple.com/us/podcast/neuronoodle-network-podcast-neurofeedback-wellness/id1579411008) · [RSS feed](https://anchor.fm/s/3d1f6660/podcast/rss)
+
+- **Who’s on it.** Pete Jansons hosts, with Jay Gunkelman and Dr. Mari Swingle featured on the show.
+- **Why I think it would be interesting to search.** They talk about EEG, brain mapping, and neurofeedback. Some episodes walk through real, de-identified EEG recordings. I’d be curious to see what patterns guests bring up when they talk about ADHD and what they look for in eyes-open vs. eyes-closed recordings. [Example episode](https://www.youtube.com/watch?v=h4mDbsRarBk)
+- **What we’d have to process.** The RSS feed has **437 episodes** from October 2020 to November 2026, with about **297 hours of audio**. The feed has MP3s and no transcript links, so we’d use Whisper.
+- **Whisper time.** Using Dr. Fisher’s estimate of 17× real time, the full feed would take about **17.5 hours** to transcribe. If we start with the newest 150 episodes (about 141 hours, since newer episodes run about 56 minutes each), that’s about **8.3 hours** at the same speed, so it fits in one overnight run.
 
 ## 2. Heart Rate Variability Podcast
 
-- **Link:** https://heartratevarabilitypodcast.com (the site's domain really is spelled "varability") ([Apple Podcasts](https://podcasts.apple.com/us/podcast/heart-rate-variability-podcast/id1525229424))
-- **RSS feed:** https://feeds.castos.com/oon5
-- **Host:** Matt Bennett. Presented by Optimal HRV.
-- **Why it's interesting to search:** HRV is one of the main signals that wearables (chest straps, rings and watches) measure. The show covers the research behind it and how wearables use it, not one company's device. It mixes guest interviews (HRV biofeedback, using wearables to track mental health and relapse risk, veteran resilience) with a weekly "This Week in HRV" research roundup. That supports questions like "What do guests say about how accurate wrist-based HRV is?" or "Which studies link HRV to stress or recovery?"
-- **Transcript source and format:** **`.vtt` caption files for 105 of 106 episodes**, linked in the RSS feed with `<podcast:transcript>` tags (hosted on `media-assets.castos.com`). I downloaded one and it has timestamped captions with speaker labels.
-- **Episode count:** **106 episodes** in the feed (July 2025 to December 2026), about **74 hours** of audio. About 20 of them are the shorter weekly news episodes.
-- **Cost to add:** Free. No Whisper time needed.
-- **Note:** The show is newer and smaller than our other picks. Its Apple Podcasts ID suggests it started around 2020, so there may be older episodes that are no longer in the feed.
+[Castos show website](https://heart-rate-variability-podcast.castos.com/) · [Apple Podcasts](https://podcasts.apple.com/us/podcast/heart-rate-variability-podcast/id1525229424) · [RSS feed](https://feeds.castos.com/oon5)
 
----
+- **Who’s on it.** Matt Bennett hosts, and Optimal HRV produces the show.
+- **Why I think it would be interesting to search.** I’m interested in what wearables can actually tell us from heart rate variability (HRV). The show has interviews on HRV biofeedback, wearables in addiction recovery, and veteran resilience. The feed also has **65 “This Week in HRV” research roundups**. We could ask things like “What do guests say about how accurate wrist-based HRV is?” or “Which studies do they bring up when they talk about stress or recovery?” [Example episode](https://heart-rate-variability-podcast.castos.com/episodes/hrv-in-substance-use-recovery)
+- **What we’d have to process.** The RSS feed has **106 episodes** from July 2025 to December 2026, with about **74 hours of audio**. All **105 timestamped `.vtt` files** linked in the feed downloaded successfully. The remaining episode has a text transcript on its episode page, so we can include all 106 without running Whisper. [Sample `.vtt` file](https://media-assets.castos.com/transcripts/2709477/transcript.vtt) · [Episode 26 text transcript](https://heart-rate-variability-podcast.castos.com/episodes/this-week-in-hrv-edition-episode-26)
+- **Older episodes.** The show started in July 2020. Castos still has older episodes on its site. The 106 above are what’s in the current RSS feed. [First episode](https://heart-rate-variability-podcast.castos.com/episodes/what-is-heart-rate-variability)
 
-### Note for the team
+## Note for the team
 
-Together these add a third topic (brain and body sensing) next to AI/tech interviews and trading. They also add about 540 episodes. NeuroNoodle is another audio-only show, so if we pick it along with How I Built This or Chat With Traders, we should budget Whisper time carefully. The HRV podcast costs nothing to add.
+These would give us a third topic, brain and body sensing, alongside the AI and tech interviews and trading. Together they add **543 episodes** from the two feeds. HRV would be the easier one to add since the transcripts are already there. If we also need Whisper for How I Built This or Chat With Traders, I’d start with a smaller batch of NeuroNoodle episodes and see how long it takes.
+
