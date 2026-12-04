@@ -2,7 +2,7 @@
 
 Two long-running interview shows. One has captions for most episodes. The other is mostly audio only, so we'd transcribe it with Whisper.
 
-Checked on 2026-12-03 by downloading each show's RSS feed (episode counts, durations, `<podcast:transcript>` tags), opening transcript pages, and listing YouTube captions with `yt-dlp --list-subs`.
+Checked on 2026-12-03 by downloading each show's RSS feed (episode counts, durations, `<podcast:transcript>` tags), opening transcript pages, and listing YouTube captions with `yt-dlp --list-subs`. Episode counts and hours re-checked against the feeds on 2026-12-04.
 
 ---
 
@@ -16,8 +16,8 @@ Checked on 2026-12-03 by downloading each show's RSS feed (episode counts, durat
   - **YouTube caption files (`.vtt`/`.srt`)**, downloadable with `yt-dlp`. I checked two episodes: the newest (#506) has human-made English subtitles, and an older one (#150, Michael Malice) has only YouTube's automatic captions, which are lower quality. Episodes are posted on YouTube, so captions should exist for nearly all of them, but we should spot-check the earliest ones.
   - **Official text transcripts** on lexfridman.com for **about 125 episodes**, mostly recent ones (#245 to #506, with gaps). They are HTML pages with timestamps, for example https://lexfridman.com/adam-frank-transcript. The feed links them, so they're easy to find.
   - Audio (MP3) is in the RSS feed if we'd rather run Whisper.
-- **Episode count:** **506 episodes** in the feed (August 2018 to December 2026), about **1,330 hours** of audio. 432 are numbered (#72 to #506). The other 74 are early episodes from when it was the "Artificial Intelligence Podcast", plus a few solo and AMA episodes.
-- **Cost to add:** Free. YouTube captions cover the episodes with no Whisper time. The big cost is size: some episodes run 4 to 5 hours, so we'd chunk carefully.
+- **Episode count:** **506 episodes** in the feed (August 2018 to December 2026), about **1,330 hours** of audio. 432 are numbered, from #72 to #506. That range has 435 numbers, but #84, #98, and #100 aren't in the feed. The other 74 are early episodes from when it was the "Artificial Intelligence Podcast", plus a few solo and AMA episodes.
+- **Cost to add:** Free. Official transcripts and YouTube captions mean no Whisper time. The big cost is size: some episodes run 4 to 5 hours, so we'd chunk carefully.
 
 ## 2. How I Built This with Guy Raz
 
@@ -28,11 +28,14 @@ Checked on 2026-12-03 by downloading each show's RSS feed (episode counts, durat
 - **Transcript source and format:**
   - **Mostly audio only.** The feed has no `<podcast:transcript>` tags, so we'd transcribe the MP3s with Whisper.
   - Older NPR-era episodes have a **Transcript** link on their npr.org pages (for example, the [2016 archive](https://www.npr.org/series/490248027/how-i-built-this/archive?date=9-30-2016)). But npr.org returned `403 Forbidden` to my script, so scraping them isn't easy. Whisper is the reliable path.
-- **Episode count:** **892 episodes** in the feed (September 2016 to December 2026), about **843 hours** of audio. About 127 of them are reruns (titles end in a year, like "(2019)") and about 131 are short "Advice Line" episodes.
-- **Whisper cost:** Skipping reruns leaves 765 episodes and about 722 hours, which is about **42 hours** of Whisper at 17× realtime (Dr. Fisher's number). That's too much for one night, so we'd start with a subset, such as about 150 full-length founder interviews (about 1 night of Whisper).
+- **Episode count:** **892 episodes** in the feed (September 2016 to December 2026), about **843 hours** of audio (about 0.94 hours per episode). About 127 of them are reruns (titles end in a year, like "(2019)"), and 131 are "Advice Line" episodes, where past guests answer listeners' business questions. Advice Line episodes aren't short (41 to 61 minutes, about 111 hours in total), but they aren't founder stories, so they're a poor fit for cross-episode questions.
+- **Whisper cost:** All numbers use 17× realtime (Dr. Fisher's number).
+  - Skipping reruns and Advice Line (2 episodes are both) leaves 636 episodes and about 613 hours. 77 of those are under 30 minutes, mostly the 2020–21 "How I Built Resilience" series (49), plus "Live From The HIBT Summit" clips and bonus episodes. Dropping them leaves **559 full-length founder interviews**, about **583 hours**, or 1.04 hours each.
+  - All 559: 583 hr / 17 = **about 34 hours** of Whisper. That's too much for one night.
+  - A subset of 150: 150 × 1.04 hr = 156 hr, and 156 / 17 = **about 9.2 hours** of Whisper. The newest 150 interviews (January 2024 to December 2026) run longer: 177 hr / 17 = **about 10.4 hours**. Either fits one long overnight run.
 
 ---
 
 ### Note for the team
 
-Lex gives us 500+ episodes with `.vtt` captions and no Whisper time. Paired with an audio-only show like How I Built This (or aadev151's Chat With Traders), we'd meet Lab 1's "some captions, some audio only" requirement.
+Lex probably has YouTube captions for most of its 500+ episodes (we spot-checked 2), so it needs no Whisper time. We'd use the ~125 official transcripts (#245 to #506) as the higher-quality set and fall back to YouTube captions for the rest, since many older episodes only have auto-captions. Paired with an audio-only show like How I Built This (or aadev151's Chat With Traders), we'd meet Lab 1's "some captions, some audio only" requirement.
