@@ -30,4 +30,4 @@ Details for every show we looked at are in [`podcasts/`](podcasts/).
 
 ## What Claude's review drafts caught and missed
 
-TODO: 2–3 sentences in our own words.
+Claude was helpful for checking facts in our PRs, like re-counting episodes from the RSS feeds and proving that some podcast episodes were repeats. But it also made mistakes, like saying a PR was approved when it wasn't and guessing a teammate's name, so we learned to double-check what it tells us.
