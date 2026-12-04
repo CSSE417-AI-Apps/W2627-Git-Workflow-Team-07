@@ -1,6 +1,6 @@
 # Podcast Candidates for Lab 1 (John-p-Webster)
 
-Two long-running interview shows. One has caption files for every episode. The other is mostly audio only, so we'd transcribe it with Whisper.
+Two long-running interview shows. One has captions for most episodes. The other is mostly audio only, so we'd transcribe it with Whisper.
 
 Checked on 2026-12-03 by downloading each show's RSS feed (episode counts, durations, `<podcast:transcript>` tags), opening transcript pages, and listing YouTube captions with `yt-dlp --list-subs`.
 
